@@ -7,7 +7,7 @@ import { usePharmacy } from '@/features/pharmacy/store';
 import { colors } from '@/features/pharmacy/theme';
 
 export default function CartScreen() {
-  const { cart, cartTotal, setQuantity } = usePharmacy();
+  const { cart, cartCount, cartTotal, setQuantity } = usePharmacy();
   const cartItems = cart
     .map((item) => ({
       ...item,
@@ -29,7 +29,7 @@ export default function CartScreen() {
           <View style={styles.headerCopy}>
             <Text style={styles.headerTitle}>Your cart</Text>
             <Text style={styles.headerSubtitle}>
-              {cartItems.length} {cartItems.length === 1 ? 'item' : 'items'}
+              {cartCount} {cartCount === 1 ? 'item' : 'items'}
             </Text>
           </View>
           <View style={styles.headerSpacer} />

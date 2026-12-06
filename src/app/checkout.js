@@ -17,7 +17,7 @@ import { usePharmacy } from '@/features/pharmacy/store';
 import { colors } from '@/features/pharmacy/theme';
 
 export default function CheckoutScreen() {
-  const { cart, cartTotal, placeOrder } = usePharmacy();
+  const { cartCount, cartTotal, placeOrder } = usePharmacy();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
@@ -173,7 +173,7 @@ export default function CheckoutScreen() {
           <View style={styles.summaryCard}>
             <View style={styles.summaryTop}>
               <Text style={styles.sectionTitle}>Order summary</Text>
-              <Text style={styles.itemCount}>{cart.length} {cart.length === 1 ? 'item' : 'items'}</Text>
+              <Text style={styles.itemCount}>{cartCount} {cartCount === 1 ? 'item' : 'items'}</Text>
             </View>
             <View style={styles.summaryRow}>
               <Text style={styles.summaryLabel}>Delivery fee</Text>
