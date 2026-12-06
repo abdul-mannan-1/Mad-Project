@@ -38,13 +38,14 @@ export function PharmacyProvider({ children }) {
             : current.map((item) => (item.medicineId === medicineId ? { ...item, quantity } : item)),
         );
       },
-      placeOrder: () => {
+      placeOrder: (customer) => {
         if (cart.length === 0) {
           return undefined;
         }
         const order = {
           id: `PO-${Date.now().toString().slice(-6)}`,
           createdAt: new Date().toISOString(),
+          customer,
           items: cart.map((item) => ({ ...item })),
           total: cartTotal,
         };
