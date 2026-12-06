@@ -5,8 +5,8 @@ import { medicines } from './data';
 const PharmacyContext = createContext(null);
 
 export function PharmacyProvider({ children }) {
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [cart, setCart] = useState([]);
+  const [orders, setOrders] = useState([]);
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
   const cartTotal = cart.reduce((total, item) => {
