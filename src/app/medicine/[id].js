@@ -67,15 +67,7 @@ export default function MedicineDetailScreen() {
               <Text style={styles.badgeText}>{medicine.category}</Text>
             </View>
             <Text style={styles.title}>{medicine.name}</Text>
-            <Text style={styles.strength}>{medicine.strength}</Text>
-          </View>
-
-          <View style={styles.priceRow}>
-            <View>
-              <Text style={styles.caption}>DEMO PRICE</Text>
-              <Text style={styles.price}>{formatPrice(medicine.price)}</Text>
-            </View>
-            <Text style={styles.packSize}>{medicine.packSize}</Text>
+            <Text style={styles.strength}>{medicine.strength} · {medicine.packSize}</Text>
           </View>
 
           <View style={styles.infoCard}>
@@ -90,12 +82,6 @@ export default function MedicineDetailScreen() {
             </Text>
           </View>
 
-          <View style={styles.notice}>
-            <Text style={styles.noticeMark}>i</Text>
-            <Text style={styles.noticeText}>
-              Student demo only. This screen does not provide medical advice or a real purchase.
-            </Text>
-          </View>
         </ScrollView>
 
         <View style={styles.bottomBar}>
@@ -264,32 +250,11 @@ const styles = StyleSheet.create({
     fontSize: 13,
     marginTop: 3,
   },
-  priceRow: {
-    marginTop: 18,
-    paddingVertical: 16,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: colors.border,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
   caption: {
     color: colors.muted,
     fontSize: 9,
     fontWeight: '700',
     letterSpacing: 1,
-  },
-  price: {
-    color: colors.ink,
-    fontSize: 19,
-    fontWeight: '800',
-    marginTop: 4,
-  },
-  packSize: {
-    color: colors.muted,
-    fontSize: 11,
-    textAlign: 'right',
   },
   infoCard: {
     backgroundColor: colors.surface,
@@ -320,28 +285,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     marginBottom: 4,
-  },
-  notice: {
-    flexDirection: 'row',
-    gap: 8,
-    alignItems: 'center',
-    marginTop: 14,
-  },
-  noticeMark: {
-    width: 17,
-    height: 17,
-    borderRadius: 9,
-    overflow: 'hidden',
-    textAlign: 'center',
-    color: colors.green,
-    backgroundColor: colors.pale,
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  noticeText: {
-    flex: 1,
-    color: colors.muted,
-    fontSize: 10,
   },
   bottomBar: {
     flexDirection: 'row',

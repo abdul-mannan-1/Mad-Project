@@ -13,4 +13,12 @@ Open the project in Expo Go, an emulator, or a web browser from the Expo termina
 
 ## Screens
 
-The app is organized into five JavaScript screens: Home, Medicine Detail, Cart, Checkout (including order confirmation), and Orders. The product list and cart/order state are local demo data and reset when the app restarts.
+The app has five JavaScript screens: Home, Medicine Detail, Cart, Checkout (including order confirmation), and Orders. Cart and order data reset when the app restarts.
+
+## Feature branches
+
+- `feature/home-screen`
+- `feature/medicine-detail`
+- `feature/cart`
+- `feature/checkout-screen`
+- `feature/orders-screen`

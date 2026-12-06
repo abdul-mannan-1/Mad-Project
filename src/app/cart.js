@@ -41,9 +41,7 @@ export default function CartScreen() {
               <Text style={styles.emptyCross}>+</Text>
             </View>
             <Text style={styles.emptyTitle}>Your cart is empty</Text>
-            <Text style={styles.emptyMessage}>
-              Browse the medicine list and add something to get started.
-            </Text>
+            <Text style={styles.emptyMessage}>Browse medicines to add an item.</Text>
             <Pressable onPress={() => router.replace('/')} style={styles.primaryButton}>
               <Text style={styles.primaryButtonText}>Browse medicines</Text>
             </Pressable>
@@ -53,11 +51,6 @@ export default function CartScreen() {
             <ScrollView
               contentContainerStyle={styles.content}
               showsVerticalScrollIndicator={false}>
-              <View style={styles.deliveryNote}>
-                <Text style={styles.deliveryCheck}>✓</Text>
-                <Text style={styles.deliveryText}>Cash on delivery · No payment in this demo</Text>
-              </View>
-
               <View style={styles.itemList}>
                 {cartItems.map(({ medicine, quantity }) => (
                   <View key={medicine.id} style={styles.itemCard}>
@@ -100,13 +93,7 @@ export default function CartScreen() {
                   <Text style={styles.summaryLabel}>Delivery</Text>
                   <Text style={styles.freeLabel}>Free</Text>
                 </View>
-                <View style={styles.summaryDivider} />
-                <View style={styles.summaryRow}>
-                  <Text style={styles.totalLabel}>Total</Text>
-                  <Text style={styles.totalValue}>{formatPrice(cartTotal)}</Text>
-                </View>
               </View>
-              <Text style={styles.finePrint}>Sample prices only. No real order will be delivered.</Text>
             </ScrollView>
 
             <View style={styles.bottomBar}>
@@ -183,25 +170,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 10,
     paddingBottom: 20,
-  },
-  deliveryNote: {
-    minHeight: 42,
-    borderRadius: 13,
-    paddingHorizontal: 12,
-    backgroundColor: colors.pale,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  deliveryCheck: {
-    color: colors.green,
-    fontSize: 14,
-    fontWeight: '800',
-  },
-  deliveryText: {
-    color: colors.green,
-    fontSize: 11,
-    fontWeight: '600',
   },
   itemList: {
     gap: 10,
@@ -308,27 +276,6 @@ const styles = StyleSheet.create({
     color: colors.green,
     fontSize: 12,
     fontWeight: '700',
-  },
-  summaryDivider: {
-    height: 1,
-    backgroundColor: colors.border,
-    marginVertical: 10,
-  },
-  totalLabel: {
-    color: colors.ink,
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  totalValue: {
-    color: colors.ink,
-    fontSize: 15,
-    fontWeight: '800',
-  },
-  finePrint: {
-    color: colors.muted,
-    fontSize: 10,
-    textAlign: 'center',
-    marginTop: 15,
   },
   bottomBar: {
     paddingHorizontal: 20,

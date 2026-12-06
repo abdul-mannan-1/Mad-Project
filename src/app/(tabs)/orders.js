@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import BottomNav from '@/features/pharmacy/BottomNav';
 import { formatPrice, medicines } from '@/features/pharmacy/data';
 import { usePharmacy } from '@/features/pharmacy/store';
 import { colors } from '@/features/pharmacy/theme';
@@ -16,23 +17,7 @@ export default function OrdersScreen() {
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <View>
-            <Text style={styles.eyebrow}>PHARMA ONLINE</Text>
-            <Text style={styles.title}>Your orders</Text>
-            <Text style={styles.subtitle}>A little history of your essentials.</Text>
-          </View>
-          <View style={styles.headerMark}>
-            <Text style={styles.headerPlus}>+</Text>
-          </View>
-        </View>
-
-        <View style={styles.demoNotice}>
-          <Text style={styles.noticeMark}>i</Text>
-          <Text style={styles.noticeText}>
-            Demo orders stay on this screen only while the app is open.
-          </Text>
-        </View>
+        <Text style={styles.title}>Orders</Text>
 
         {orders.length === 0 ? (
           <View style={styles.emptyState}>
@@ -40,9 +25,7 @@ export default function OrdersScreen() {
               <Text style={styles.emptyGlyph}>↻</Text>
             </View>
             <Text style={styles.emptyTitle}>No orders yet</Text>
-            <Text style={styles.emptyMessage}>
-              Once you place a demo order, it will appear here.
-            </Text>
+            <Text style={styles.emptyMessage}>Placed orders will appear here.</Text>
             <Pressable onPress={() => router.replace('/')} style={styles.primaryButton}>
               <Text style={styles.primaryButtonText}>Browse medicines</Text>
             </Pressable>
@@ -118,6 +101,7 @@ export default function OrdersScreen() {
           </View>
         )}
       </ScrollView>
+      <BottomNav active="orders" />
     </SafeAreaView>
   );
 }
@@ -133,70 +117,15 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingHorizontal: 20,
     paddingTop: 16,
-    paddingBottom: 28,
+    paddingBottom: 92,
     flexGrow: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  eyebrow: {
-    color: colors.green,
-    fontSize: 9,
-    fontWeight: '800',
-    letterSpacing: 1.4,
   },
   title: {
     color: colors.ink,
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '800',
     letterSpacing: -0.5,
-    marginTop: 5,
-  },
-  subtitle: {
-    color: colors.muted,
-    fontSize: 12,
-    marginTop: 4,
-  },
-  headerMark: {
-    width: 44,
-    height: 44,
-    borderRadius: 15,
-    backgroundColor: colors.green,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerPlus: {
-    color: '#FFFFFF',
-    fontSize: 29,
-    fontWeight: '700',
-    lineHeight: 33,
-  },
-  demoNotice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    padding: 11,
-    marginTop: 18,
-    borderRadius: 13,
-    backgroundColor: colors.pale,
-  },
-  noticeMark: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    overflow: 'hidden',
-    textAlign: 'center',
-    color: colors.green,
-    backgroundColor: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  noticeText: {
-    color: colors.green,
-    fontSize: 10,
-    flex: 1,
+    marginBottom: 14,
   },
   emptyState: {
     alignItems: 'center',
@@ -247,7 +176,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   orderList: {
-    marginTop: 24,
+    marginTop: 10,
     gap: 11,
   },
   sectionTitle: {

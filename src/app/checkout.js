@@ -62,7 +62,7 @@ export default function CheckoutScreen() {
           <Text style={styles.successEyebrow}>ORDER PLACED</Text>
           <Text style={styles.successTitle}>Thank you, {placedOrder.customer.name.split(' ')[0]}!</Text>
           <Text style={styles.successMessage}>
-            Your demo order is confirmed. No medicine will actually be delivered.
+            Demo order received. No medicines will be delivered.
           </Text>
 
           <View style={styles.orderCard}>
@@ -184,7 +184,7 @@ export default function CheckoutScreen() {
               <Text style={styles.totalLabel}>Total to pay</Text>
               <Text style={styles.totalValue}>{formatPrice(cartTotal)}</Text>
             </View>
-            <Text style={styles.paymentNote}>Cash on delivery · This is a student demo</Text>
+            <Text style={styles.paymentNote}>Cash on delivery</Text>
           </View>
         </ScrollView>
 
